@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wind Energy Prediction</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Georgia;
+            background-color: #e6c99a;
+        }
+
+        .header {
+            background-color: #6b3f2c;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        /* LANDING PAGE STYLES */
+        .landing-page {
+            display: block;
+        }
+
+        .landing-page.hidden {
+            display: none;
+        }
+
+        .landing-container {
+            width: 90%;
+            margin: auto;
+            margin-top: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .landing-text {
+            width: 50%;
+            text-align: justify;
+            font-size: 18px;
+        }
+
+        .landing-image {
+            width: 40%;
+        }
+
+        .landing-image img {
+            width: 100%;
+        }
+
+        .center {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        h2, h3 {
+            font-weight: bold;
+        }
+
+        select, input {
+            padding: 10px;
+            width: 250px;
+            border-radius: 8px;
+            border: none;
+            margin-top: 10px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #5a3b2e;
+            color: white;
+            border: none;
+            cursor: pointer;
+            box-shadow: 2px 2px 5px gray;
+        }
+
+        button:hover {
+            background-color: #3d241a;
+        }
+
+        .back-btn {
+            background-color: #7a4f3f;
+            padding: 8px 15px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .back-btn:hover {
+            background-color: #5a3b2e;
+        }
+
+        .weather-result {
+            margin-top: 30px;
+            font-size: 18px;
+        }
+
+        .weather-result p {
+            margin: 8px 0;
+        }
+
+        /* COMBINED WEATHER + PREDICTION PAGE STYLES */
+        .combined-page {
+            display: none;
+        }
+
+        .combined-page.show {
+            display: block;
+        }
+
+        .combined-container {
+            width: 90%;
+            margin: auto;
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .weather-section {
+            width: 45%;
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .prediction-section {
+            width: 45%;
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    Wind Turbine Energy Prediction Based on Weather Conditions
+</div>
+
+<!-- PAGE 1: LANDING PAGE -->
+<div class="landing-page" id="landingPage">
+
+    <div class="landing-container">
+
+        <div class="landing-image">
+            <img src="https://images.unsplash.com/photo-1466611108894-b547adfb8ffd?w=500" alt="Wind Turbine">
+        </div>
+
+        <div class="landing-text">
+            <p>
+                Renewable energy, such as wind and solar energy, plays an increasing role in the supply of energy worldwide.
+                This trend will continue because global energy demand is increasing, and traditional energy sources produce
+                high CO2 emissions.
+            </p>
+
+            <p>
+                Wind energy production depends highly on weather conditions. Wind speed plays a crucial role in determining
+                the energy output. Accurate prediction helps in better energy management and grid stability.
+            </p>
+
+            <div class="center">
+                <button class="btn" onclick="showCombinedPage();">WANT TO PREDICT THE ENERGY??</button>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- PAGE 2: WEATHER + PREDICTION PAGE (COMBINED) -->
+<div class="combined-page" id="combinedPage">
+
+    <button class="back-btn" onclick="showLandingPage();">← Back to Home</button>
+
+    <div class="combined-container">
+
+        <!-- LEFT WEATHER SECTION -->
+        <div class="weather-section">
+
+            <h3>Give your city name to know the weather conditions..</h3>
+
+            <form action="/windapi" method="post">
+                <select name="city" required>
+                    <option value="">Select a City</option>
+                    <optgroup label="Major Cities">
+                        <option>Delhi</option>
+                        <option>Mumbai</option>
+                        <option>Bangalore</option>
+                        <option>Chennai</option>
+                        <option>Kolkata</option>
+                    </optgroup>
+                    <optgroup label="Andhra Pradesh">
+                        <option>Hyderabad</option>
+                        <option>Visakhapatnam</option>
+                        <option>Vijayawada</option>
+                    </optgroup>
+                    <optgroup label="Karnataka">
+                        <option>Mysore</option>
+                        <option>Mangalore</option>
+                    </optgroup>
+                    <optgroup label="Maharashtra">
+                        <option>Pune</option>
+                        <option>Thane</option>
+                    </optgroup>
+                    <optgroup label="Tamil Nadu">
+                        <option>Coimbatore</option>
+                        <option>Madurai</option>
+                    </optgroup>
+                    <optgroup label="Other States">
+                        <option>Jaipur</option>
+                        <option>Jodhpur</option>
+                        <option>Kochi</option>
+                        <option>Shimla</option>
+                        <option>Lucknow</option>
+                        <option>Ghaziabad</option>
+                        <option>Goa</option>
+                        <option>Agartala</option>
+                    </optgroup>
+                </select>
+                <br>
+                <button type="submit">CHECK THE WEATHER CONDITIONS</button>
+            </form>
+
+            <div class="weather-result">
+                <h3>The weather conditions of the city are</h3>
+                <p>Temperature : {{ temperature }} °C</p>
+                <p>Humidity : {{ humidity }} %</p>
+                <p>Pressure : {{ pressure }} mmHG</p>
+                <p>Wind Speed : {{ wind_speed }} m/s</p>
+            </div>
+
+        </div>
+
+        <!-- RIGHT PREDICTION SECTION -->
+        <div class="prediction-section">
+
+            <h2>Predict the Wind Energy!!</h2>
+
+            <form action="/predict" method="post">
+                <input type="text" name="theoretical" placeholder="Theoretical Power in KWh" required>
+                <input type="text" name="wind_speed" placeholder="Wind Speed in m/s" required>
+                <br>
+                <button type="submit">PREDICT</button>
+            </form>
+
+            <div class="weather-result" style="margin-top: 20px;">
+                <h3>{{ prediction_text }}</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function showLandingPage() {
+        document.getElementById('landingPage').classList.remove('hidden');
+        document.getElementById('combinedPage').classList.remove('show');
+    }
+
+    function showCombinedPage() {
+        document.getElementById('landingPage').classList.add('hidden');
+        document.getElementById('combinedPage').classList.add('show');
+    }
+
+    // Show combined page if weather or prediction data is available
+    function initializePage() {
+        const temp = "{{ temperature }}".trim();
+        const pred = "{{ prediction_text }}".trim();
+        
+        if ((temp && temp !== "") || (pred && pred !== "")) {
+            showCombinedPage();
+        }
+    }
+
+    // Initialize on page load
+    window.onload = initializePage;
+</script>
+
+</body>
+</html>
